@@ -1,0 +1,11 @@
+{
+	"name": "corpus-dev-container-shadcn-next",
+	"image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+	"forwardPorts": [3000],
+	"portsAttributes": {
+		"3000": {
+			"label": "Next.js Dev Server",
+			"onAutoForward": "notify"
+		}
+	}
+}
