@@ -1,0 +1,35 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Install npm dependencies for the Next.js project.
+    command: |
+      npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    description: Build the Next.js production bundle.
+    command: |
+      npm run build
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  dev-server:
+    name: Next.js dev server
+    description: Run the Next.js development server with hot reloading.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 3000 --dont-wait --admission creator_only --name "Next.js dev server"
+        export ALLOWED_DEV_ORIGIN="$(ona environment port get 3000 -f URL | cut -c 9-)"
+        npm run dev -- --hostname 0.0.0.0 --port 3000
+      ready: |
+        curl -sf http://localhost:3000 > /dev/null
