@@ -1,0 +1,28 @@
+services:
+  nextjs:
+    name: Next.js development server
+    commands:
+      start: |
+        gitpod environment port open 3000 --admission creator_only --name "Next.js development server" --protocol http
+        npm run dev -- --hostname 0.0.0.0
+      ready: curl -sf http://localhost:3000
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build
+    command: npm run build
+    dependsOn:
+      - install-dependencies
+    triggeredBy:
+      - manual
