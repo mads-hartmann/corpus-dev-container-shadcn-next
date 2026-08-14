@@ -1,0 +1,6 @@
+{
+  "name": "corpus-dev-container-shadcn-next",
+  "build": {
+    "dockerfile": "Dockerfile"
+  }
+}
