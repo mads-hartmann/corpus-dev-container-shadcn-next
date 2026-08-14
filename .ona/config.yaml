@@ -1,0 +1,31 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: npm ci
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  build:
+    name: Build application
+    command: npm run build
+    dependsOn:
+      - install-dependencies
+    triggeredBy:
+      - manual
+
+services:
+  development-server:
+    name: Next.js development server
+    commands:
+      start: |
+        ona environment port open 3000 --admission creator_only --name "Next.js development server"
+        export ONA_EXPOSED_HOST="$(ona environment port get 3000 -f URL | cut -c 9-)"
+        npm run dev
+      ready: |
+        export ONA_EXPOSED_HOST="$(ona environment port get 3000 -f URL | cut -c 9-)"
+        curl -fsS -H "Host: ${ONA_EXPOSED_HOST}" http://localhost:3000
+    triggeredBy:
+      - manual
+      - postEnvironmentStart

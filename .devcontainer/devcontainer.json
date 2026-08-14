@@ -1,0 +1,4 @@
+{
+  "name": "corpus-dev-container-shadcn-next",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22-bookworm"
+}
